@@ -131,21 +131,27 @@ st.markdown("""
     .phone-frame {
         background: #1c1c1e;
         border-radius: 40px;
-        padding: 15px;
+        padding: 12px;
         box-shadow: 0 30px 50px rgba(0,0,0,0.3);
         margin: 0 auto;
-        max-width: 380px;
+        max-width: 400px;
         border: 1px solid #3a3a3c;
     }
     .phone-screen {
         background: white;
         border-radius: 30px;
         overflow: hidden;
-        padding: 5px;
+        height: 450px;  /* Fixed height for consistency */
+        display: flex;
+        flex-direction: column;
+    }
+    .phone-screen > div {
+        flex: 1;
+        width: 100%;
     }
     .notch {
         background: #1c1c1e;
-        width: 120px;
+        width: 140px;
         height: 25px;
         border-radius: 0 0 20px 20px;
         margin: -5px auto 10px;
@@ -189,6 +195,8 @@ st.markdown("""
     /* Responsive adjustments */
     @media (max-width: 768px) {
         .wave-header h1 { font-size: 1.8rem; }
+        .phone-frame { max-width: 95%; }
+        .phone-screen { height: 400px; }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -292,7 +300,8 @@ def create_stylish_voltammogram(df, peak_v, peak_i, target_v):
         paper_bgcolor='rgba(0,0,0,0)',
         font=dict(family='Inter', size=12),
         hovermode='x unified',
-        margin=dict(l=50, r=20, t=60, b=40)
+        margin=dict(l=50, r=20, t=60, b=40),
+        height=400  # Fixed height for consistent phone frame
     )
     return fig
 
@@ -334,7 +343,8 @@ def create_calibration_plot(cal_range, measured_i, measured_c):
                 font=dict(size=14, color='#27ae60', family='Inter')
             )
         ],
-        margin=dict(l=50, r=20, t=60, b=40)
+        margin=dict(l=50, r=20, t=60, b=40),
+        height=400
     )
     return fig
 
